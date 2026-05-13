@@ -1,0 +1,30 @@
+<div class="confirm-dialog">
+  <!-- Cabeçalho com ícone de alerta -->
+  <div class="flex items-center mb-4">
+    <div class="bg-red-100 text-red-600 rounded-full p-2 mr-3">
+      <mat-icon>warning</mat-icon>
+    </div>
+    <h3 class="text-2xl font-semibold text-gray-800">Confirmar a exclusão</h3>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Mensagem de confirmação -->
+  <div class="mt-4">
+    <h4 class="text-lg font-medium text-gray-700">
+      Tem certeza que deseja excluir o imóvel
+      <span class="font-bold text-red-600">{{ data.nomeImovel }}</span>?
+      Essa ação <strong>não poderá ser desfeita</strong>.
+    </h4>
+  </div>
+
+  <!-- Botões de ação -->
+  <div class="flex justify-end mt-6 gap-3">
+    <button mat-stroked-button mat-dialog-close color="warn" (click)="close()">
+      <mat-icon class="mr-1">close</mat-icon> Não
+    </button>
+    <button mat-raised-button color="primary" (click)="deleteImovel(data.imovelId)">
+      <mat-icon class="mr-1">delete</mat-icon> Sim, excluir
+    </button>
+  </div>
+</div>

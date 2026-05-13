@@ -1,0 +1,291 @@
+<div class="detail-container">
+  <!-- Loading State using BusyService -->
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="loading-text">Carregando detalhes do imóvel...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (!isLoading && error) {
+    <div class="error-container">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <h2>Erro ao carregar imóvel</h2>
+      <p>{{ errorMessage || 'Não foi possível encontrar o imóvel solicitado.' }}</p>
+      <button mat-raised-button color="primary" (click)="voltar()">
+        <mat-icon>arrow_back</mat-icon>
+        Voltar para listagem
+      </button>
+    </div>
+  }
+
+  <!-- Content -->
+  @if (!isLoading && !error && imovel) {
+    <div class="content-wrapper">
+      <!-- Breadcrumb -->
+      <nav mat-toolbar class="breadcrumb-nav" color="primary">
+        <div class="breadcrumb-items">
+          <a mat-button routerLink="/imoveis">
+            <mat-icon>home</mat-icon>
+            Imóveis
+          </a>
+          <mat-icon class="breadcrumb-separator">chevron_right</mat-icon>
+          <span class="breadcrumb-current">{{ imovel.titulo }}</span>
+        </div>
+      </nav>
+
+      <!-- Header Section -->
+      <div class="header-section">
+        <div class="title-section">
+          <h1>{{ imovel.titulo }}</h1>
+          <div class="location">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ imovel.endereco }}, {{ imovel.cidade }} - {{ imovel.estado }}</span>
+            @if (imovel.cep) {
+              <span class="cep">| CEP: {{ imovel.cep }}</span>
+            }
+          </div>
+        </div>
+        
+        <div class="price-section">
+          <div class="price">{{ formatarPreco(imovel.preco) }}</div>
+          <div class="badges">
+            <mat-chip [color]="getStatusColor(imovel.status)" selected>
+              {{ imovel.status }}
+            </mat-chip>
+            @if (imovel.destaque) {
+              <mat-chip color="accent" selected>
+                <mat-icon>star</mat-icon>
+                Destaque
+              </mat-chip>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Image Gallery -->
+      <mat-card class="gallery-card">
+        <app-image-gallery [images]="imagensGaleria"></app-image-gallery>
+      </mat-card>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Left Column - Property Details -->
+        <div class="details-column">
+          <!-- Features Card -->
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>info</mat-icon>
+              <mat-card-title>Características do Imóvel</mat-card-title>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <div class="features-grid">
+                <div class="feature-item">
+                  <mat-icon class="feature-icon">bed</mat-icon>
+                  <div class="feature-values">
+                    <span class="feature-value">{{ imovel.quartos }}</span>
+                    <span class="feature-label">Quartos</span>
+                  </div>
+                </div>
+                
+                <div class="feature-item">
+                  <mat-icon class="feature-icon">bathtub</mat-icon>
+                  <div class="feature-values">
+                    <span class="feature-value">{{ imovel.banheiros }}</span>
+                    <span class="feature-label">Banheiros</span>
+                  </div>
+                </div>
+                
+                <div class="feature-item">
+                  <mat-icon class="feature-icon">straighten</mat-icon>
+                  <div class="feature-values">
+                    <span class="feature-value">{{ formatarArea(imovel.area) }} m²</span>
+                    <span class="feature-label">Área</span>
+                  </div>
+                </div>
+                
+                <div class="feature-item">
+                  <mat-icon class="feature-icon">home</mat-icon>
+                  <div class="feature-values">
+                    <span class="feature-value">{{ imovel.tipo }}</span>
+                    <span class="feature-label">Tipo</span>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Description Card -->
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>description</mat-icon>
+              <mat-card-title>Descrição</mat-card-title>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <p class="description-text">{{ imovel.descricao || 'Sem descrição disponível.' }}</p>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Characteristics Card -->
+          @if (imovel.caracteristicas && imovel.caracteristicas.length > 0) {
+            <mat-card class="info-card">
+              <mat-card-header>
+                <mat-icon mat-card-avatar>checklist</mat-icon>
+                <mat-card-title>Características Adicionais</mat-card-title>
+              </mat-card-header>
+              
+              <mat-card-content>
+                <div class="characteristics-chips">
+                  @for (caract of imovel.caracteristicas; track caract.id) {
+                    <mat-chip>{{ caract.nome }}</mat-chip>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+
+        <!-- Right Column - Contact & Agency -->
+        <div class="contact-column">
+          <!-- Agency Card -->
+          @if (imovel.imobiliaria) {
+            <mat-card class="agency-card">
+              <mat-card-header>
+                <mat-icon mat-card-avatar>business</mat-icon>
+                <mat-card-title>Imobiliária</mat-card-title>
+              </mat-card-header>
+              
+              <mat-card-content class="agency-content">
+                @if (imovel.imobiliaria.logoUrl) {
+                  <div class="agency-logo">
+                    <img [src]="imovel.imobiliaria.logoUrl" [alt]="imovel.imobiliaria.nome">
+                  </div>
+                }
+                
+                <h3 class="agency-name">{{ imovel.imobiliaria.nome }}</h3>
+                
+                <div class="agency-contact">
+                  <div class="contact-item">
+                    <mat-icon>email</mat-icon>
+                    <a [href]="'mailto:' + imovel.imobiliaria.email">{{ imovel.imobiliaria.email }}</a>
+                  </div>
+                  <div class="contact-item">
+                    <mat-icon>phone</mat-icon>
+                    <a [href]="'tel:' + imovel.imobiliaria.telefone">{{ imovel.imobiliaria.telefone | phone }}</a>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+
+          <!-- Contact Form Card -->
+          <mat-card class="contact-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>send</mat-icon>
+              <mat-card-title>Tenho Interesse</mat-card-title>
+              <mat-card-subtitle>Envie uma mensagem para a imobiliária</mat-card-subtitle>
+            </mat-card-header>
+            
+            <mat-card-content>
+              @if (contatoEnviado) {
+                <div class="success-message">
+                  <mat-icon>check_circle</mat-icon>
+                  <p>{{ mensagemFeedback }}</p>
+                  <button mat-stroked-button color="primary" (click)="resetForm()">
+                    Nova mensagem
+                  </button>
+                </div>
+              } @else {
+                <form (ngSubmit)="enviarContato()" #contactForm="ngForm">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nome completo</mat-label>
+                    <input matInput 
+                           [(ngModel)]="contatoData.nome" 
+                           name="nome" 
+                           required
+                           #nome="ngModel">
+                    <mat-icon matPrefix>person</mat-icon>
+                    @if (nome.invalid && nome.touched) {
+                      <mat-error>Nome é obrigatório</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>E-mail</mat-label>
+                    <input matInput 
+                           type="email" 
+                           [(ngModel)]="contatoData.email" 
+                           name="email" 
+                           required 
+                           email
+                           #email="ngModel">
+                    <mat-icon matPrefix>email</mat-icon>
+                    @if (email.invalid && email.touched) {
+                      <mat-error>E-mail inválido</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Telefone</mat-label>
+                    <input matInput 
+                           [(ngModel)]="contatoData.telefone" 
+                           name="telefone" 
+                           required
+                           (input)="formatPhone($event)"
+                           placeholder="(00) 00000-0000"
+                           #telefone="ngModel">
+                    <mat-icon matPrefix>phone</mat-icon>
+                    @if (telefone.invalid && telefone.touched) {
+                      <mat-error>Telefone é obrigatório</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Mensagem</mat-label>
+                    <textarea matInput 
+                              rows="4" 
+                              [(ngModel)]="contatoData.mensagem" 
+                              name="mensagem" 
+                              required
+                              #mensagem="ngModel"
+                              placeholder="Gostaria de mais informações sobre este imóvel..."></textarea>
+                    <mat-icon matPrefix>message</mat-icon>
+                    @if (mensagem.invalid && mensagem.touched) {
+                      <mat-error>Mensagem é obrigatória</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <button mat-raised-button 
+                          color="primary" 
+                          type="submit" 
+                          class="full-width"
+                          [disabled]="enviandoContato || contactForm.invalid">
+                    @if (!enviandoContato) {
+                      <mat-icon>send</mat-icon>
+                      Enviar mensagem
+                    }
+                    @if (enviandoContato) {
+                      <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+                      Enviando...
+                    }
+                  </button>
+                </form>
+              }
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Back Button -->
+          <div class="back-button-container">
+            <button mat-stroked-button (click)="voltar()" class="full-width">
+              <mat-icon>arrow_back</mat-icon>
+              Voltar para listagem
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

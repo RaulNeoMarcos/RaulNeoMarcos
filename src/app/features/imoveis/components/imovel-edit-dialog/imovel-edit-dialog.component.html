@@ -1,0 +1,161 @@
+<div class="confirm-dialog">
+    <!-- Cabeçalho com ícone de alerta -->
+    <div class="flex items-center mb-4">
+        <div class="bg-red-100 text-red-600 rounded-full p-2 mr-3">
+            <mat-icon>warning</mat-icon>
+        </div>
+        <h3 class="text-2xl font-semibold text-gray-800">Editar imovel</h3>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Mensagem de confirmação -->
+    <div class="mt-4">
+        <h4 class="text-lg font-medium text-gray-700">
+            Tem certeza que deseja excluir o imovel
+            <span class="font-bold text-red-600">{{ data.nomeImovel }}</span>?
+            Essa ação <strong>não poderá ser desfeita</strong>.
+        </h4>
+    </div>
+
+    <form novalidate (ngSubmit)="salvar()" [formGroup]="imovelForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        @if (errors.length > 0) {
+        <div class="md:col-span-2 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+            <h3 class="font-semibold mb-2">Verifique os itens abaixo:</h3>
+            <ul class="list-disc list-inside space-y-1">
+                @for (error of errors; track $index) {
+                <li>{{ error.message }}</li>
+                }
+            </ul>
+        </div>
+        }
+
+        <input type="hidden" formControlName="id" />
+
+        <!-- @for (field of formFields; track field.controlName) {
+        <app-dynamic-form-field [config]="field" [formGroup]="imovelForm" [displayMessage]="displayMessage" />
+        } -->
+
+        <mat-form-field appearance="fill" class="w-full" floatLabel="always">
+            <mat-label>Título</mat-label>
+            <input matInput formControlName="titulo" #formInput />
+            @if (displayMessage['titulo']) {
+            <mat-error [innerHTML]="displayMessage['titulo']"></mat-error>
+            }
+        </mat-form-field>
+
+        <!-- <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" #formInput />
+            @if (displayMessage['email']) {
+            <mat-error [innerHTML]="displayMessage['email']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Telefone</mat-label>
+            <input matInput formControlName="telefone" #formInput />
+            @if (displayMessage['telefone']) {
+            <mat-error [innerHTML]="displayMessage['telefone']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Data de Nascimento</mat-label>
+            <input matInput type="date" formControlName="dataNascimento" #formInput />
+            @if (displayMessage['dataNascimento']) {
+            <mat-error [innerHTML]="displayMessage['dataNascimento']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Endereço</mat-label>
+            <input matInput formControlName="endereco" #formInput />
+            @if (displayMessage['endereco']) {
+            <mat-error [innerHTML]="displayMessage['endereco']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>CPF</mat-label>
+            <input matInput formControlName="cpf" #formInput />
+            @if (displayMessage['cpf']) {
+            <mat-error [innerHTML]="displayMessage['cpf']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Gênero</mat-label>
+            <mat-select formControlName="genero" #formInput>
+                <mat-option *ngFor="let g of generos" [value]="g">{{ g }}</mat-option>
+            </mat-select>
+            @if (displayMessage['genero']) {
+            <mat-error [innerHTML]="displayMessage['genero']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Número do Plano de Saúde</mat-label>
+            <input matInput formControlName="numeroPlanoSaude" #formInput />
+            @if (displayMessage['numeroPlanoSaude']) {
+            <mat-error [innerHTML]="displayMessage['numeroPlanoSaude']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Alergias (separadas por vírgula)</mat-label>
+            <input matInput formControlName="alergias" #formInput />
+            @if (displayMessage['alergias']) {
+            <mat-error [innerHTML]="displayMessage['alergias']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Medicamentos (separados por vírgula)</mat-label>
+            <input matInput formControlName="medicamentos" #formInput />
+            @if (displayMessage['medicamentos']) {
+            <mat-error [innerHTML]="displayMessage['medicamentos']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full md:col-span-2">
+            <mat-label>Histórico Médico</mat-label>
+            <textarea matInput formControlName="historicoMedico" rows="3" #formInput></textarea>
+            @if (displayMessage['historicoMedico']) {
+            <mat-error [innerHTML]="displayMessage['historicoMedico']"></mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full md:col-span-2">
+            <mat-label>URL da Foto</mat-label>
+            <input matInput formControlName="pictureUrl" #formInput />
+            @if (displayMessage['pictureUrl']) {
+            <mat-error [innerHTML]="displayMessage['pictureUrl']"></mat-error>
+            }
+        </mat-form-field> -->
+
+        <!-- <div class="md:col-span-2 grid grid-cols-2 gap-4">
+            <button mat-raised-button color="primary" routerLink="/imovels/listar-todos"
+                class="w-full py-2 text-white bg-yellow-600 hover:bg-yellow-700 rounded">
+                Voltar
+            </button>
+
+            <button mat-raised-button color="primary"
+                class="w-full py-2 text-white bg-blue-600 hover:bg-blue-700 rounded">
+                Salvar
+            </button>
+        </div> -->
+
+    </form>
+
+    <!-- Botões de ação -->
+    <div class="flex justify-end mt-6 gap-3">
+        <button mat-stroked-button mat-dialog-close color="warn" (click)="close()">
+            <mat-icon class="mr-1">close</mat-icon> Não
+        </button>
+        <button mat-raised-button color="primary" (click)="salvar()">
+            <mat-icon class="mr-1">edit</mat-icon> Atualizar
+        </button>
+    </div>
+</div>

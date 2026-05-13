@@ -35,6 +35,10 @@
             ],
             "styles": [
               "src/styles.scss"
+              
+            ],
+            "scripts": [
+              
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
@@ -102,5 +106,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "f38e1fd9-9f0d-438a-876a-c48b2e94b21c"
   }
 }

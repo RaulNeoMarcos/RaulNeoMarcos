@@ -1,0 +1,135 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h4 class="mb-0">
+            <i class="fas fa-sign-in-alt me-2"></i>
+            Acessar o Sistema
+          </h4>
+        </div>
+        
+        <div class="card-body p-4">
+          <!-- Mensagem de erro -->
+          @if (errorMessage) {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="fas fa-exclamation-circle me-2"></i>
+              {{ errorMessage }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" (click)="errorMessage = ''"></button>
+            </div>
+          }
+
+          <!-- Formulário de login -->
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope me-1"></i>
+                E-mail
+              </label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="fas fa-envelope"></i>
+                </span>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="email" 
+                  name="email"
+                  [(ngModel)]="credentials.email"
+                  placeholder="seu@email.com"
+                  required
+                  autocomplete="email">
+              </div>
+              <small class="text-muted">Digite seu e-mail cadastrado</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="senha" class="form-label">
+                <i class="fas fa-lock me-1"></i>
+                Senha
+              </label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="fas fa-lock"></i>
+                </span>
+                <input 
+                  [type]="showPassword ? 'text' : 'password'" 
+                  class="form-control" 
+                  id="senha" 
+                  name="senha"
+                  [(ngModel)]="credentials.senha"
+                  placeholder="Digite sua senha"
+                  required
+                  autocomplete="current-password">
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button"
+                  (click)="toggleShowPassword()">
+                  <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </button>
+              </div>
+              <small class="text-muted">Mínimo de 6 caracteres</small>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button 
+                type="submit" 
+                class="btn btn-primary btn-lg"
+                [disabled]="loading">
+                @if (!loading) {
+                  <span>
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    Entrar
+                  </span>
+                } @else {
+                  <span>
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    Entrando...
+                  </span>
+                }
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center mt-4">
+            <p class="text-muted mb-0">
+              Não tem uma conta? 
+              <a routerLink="/register" class="text-primary">
+                <i class="fas fa-user-plus me-1"></i>
+                Cadastre-se
+              </a>
+            </p>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="text-center">
+            <small class="text-muted">
+              <i class="fas fa-shield-alt"></i>
+              Ambiente seguro com criptografia
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards de exemplo (opcional) -->
+      <div class="card mt-3 bg-light">
+        <div class="card-body">
+          <h6 class="card-title text-center text-muted">
+            <i class="fas fa-info-circle"></i> Demo
+          </h6>
+          <div class="row">
+            <div class="col-6">
+              <small>Corretor:</small><br>
+              <small class="text-muted">corretor@email.com</small>
+            </div>
+            <div class="col-6">
+              <small>Admin:</small><br>
+              <small class="text-muted">admin@email.com</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

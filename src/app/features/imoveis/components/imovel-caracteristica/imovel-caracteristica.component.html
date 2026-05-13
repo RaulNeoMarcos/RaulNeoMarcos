@@ -1,0 +1,14 @@
+@if (caracteristica) {
+<mat-chip>
+  <img matChipAvatar src="{{ caracteristica.id }}" alt="{{ caracteristica.nome }}" />
+  {{ caracteristica.nome }}
+</mat-chip>
+<!-- <mat-card appearance="raised">
+  @if (planoSaude.logoUrl) {
+  <img mat-card-avatar src="{{ planoSaude.logoUrl }}" alt="{{ planoSaude.nome }}"
+    class="rounded-full w-12 h-12 object-cover">
+  }
+</mat-card> -->
+} @else {
+<mat-chip>Característica</mat-chip>
+}

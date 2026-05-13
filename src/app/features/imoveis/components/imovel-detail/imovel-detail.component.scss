@@ -1,0 +1,401 @@
+.detail-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  
+  .loading-text {
+    margin-top: 16px;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+  }
+}
+
+// Error Container
+.error-container {
+  text-align: center;
+  padding: 48px 24px;
+  
+  .error-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #f44336;
+    margin-bottom: 16px;
+  }
+  
+  h2 {
+    margin: 16px 0;
+    color: rgba(0, 0, 0, 0.87);
+  }
+  
+  p {
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 24px;
+  }
+}
+
+// Breadcrumb Navigation
+.breadcrumb-nav {
+  background: white;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  padding: 0 16px;
+  
+  .breadcrumb-items {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .breadcrumb-separator {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: rgba(0, 0, 0, 0.38);
+    }
+    
+    .breadcrumb-current {
+      color: rgba(0, 0, 0, 0.54);
+      font-size: 14px;
+    }
+  }
+}
+
+// Header Section
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  
+  .title-section {
+    flex: 1;
+    
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.87);
+    }
+    
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(0, 0, 0, 0.6);
+      flex-wrap: wrap;
+      
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+      
+      .cep {
+        color: rgba(0, 0, 0, 0.38);
+      }
+    }
+  }
+  
+  .price-section {
+    text-align: right;
+    
+    .price {
+      font-size: 32px;
+      font-weight: 700;
+      color: #4caf50;
+      margin-bottom: 8px;
+    }
+    
+    .badges {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Gallery Card
+.gallery-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+// Main Content Grid
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Details Column
+.details-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Info Card
+.info-card {
+  border-radius: 12px;
+  
+  mat-card-header {
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 16px;
+    
+    mat-icon {
+      color: white;
+    }
+    
+    .mat-card-title {
+      color: white;
+      font-size: 18px;
+      margin-bottom: 0;
+    }
+  }
+  
+  mat-card-content {
+    padding: 24px;
+  }
+}
+
+// Features Grid
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  
+  .feature-item {
+    text-align: center;
+    
+    .feature-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+      color: #1976d2;
+      margin-bottom: 8px;
+    }
+    
+    .feature-values {
+      .feature-value {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.87);
+      }
+      
+      .feature-label {
+        font-size: 12px;
+        color: rgba(0, 0, 0, 0.6);
+      }
+    }
+  }
+}
+
+// Description Text
+.description-text {
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.87);
+  font-size: 16px;
+}
+
+// Characteristics Chips
+.characteristics-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// Contact Column
+.contact-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Agency Card
+.agency-card {
+  border-radius: 12px;
+  
+  mat-card-header {
+    background: linear-gradient(135deg, #4caf50, #388e3c);
+    color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 16px;
+    
+    mat-icon {
+      color: white;
+    }
+    
+    .mat-card-title {
+      color: white;
+      font-size: 18px;
+    }
+  }
+  
+  .agency-content {
+    text-align: center;
+    padding: 24px;
+    
+    .agency-logo {
+      margin-bottom: 16px;
+      
+      img {
+        max-height: 80px;
+        object-fit: contain;
+      }
+    }
+    
+    .agency-name {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    
+    .agency-contact {
+      .contact-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          color: #4caf50;
+        }
+        
+        a {
+          color: #1976d2;
+          text-decoration: none;
+          
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Contact Card
+.contact-card {
+  border-radius: 12px;
+  
+  mat-card-header {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 16px;
+    
+    mat-icon {
+      color: white;
+    }
+    
+    .mat-card-title {
+      color: white;
+      font-size: 18px;
+    }
+    
+    .mat-card-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+  
+  mat-card-content {
+    padding: 24px;
+  }
+}
+
+// Form Styles
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+// Success Message
+.success-message {
+  text-align: center;
+  padding: 24px;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #4caf50;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    margin-bottom: 16px;
+    color: rgba(0, 0, 0, 0.87);
+  }
+}
+
+// Back Button Container
+.back-button-container {
+  margin-top: 8px;
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+  .detail-container {
+    padding: 16px;
+  }
+  
+  .header-section {
+    flex-direction: column;
+    
+    .price-section {
+      text-align: left;
+      
+      .badges {
+        justify-content: flex-start;
+      }
+    }
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .title-section h1 {
+    font-size: 24px;
+  }
+  
+  .price-section .price {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .breadcrumb-nav .breadcrumb-items {
+    flex-wrap: wrap;
+  }
+}

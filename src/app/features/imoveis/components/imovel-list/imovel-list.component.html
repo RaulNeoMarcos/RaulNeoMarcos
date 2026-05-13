@@ -1,0 +1,383 @@
+<div class="page-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-title">
+            <h1>Imóveis</h1>
+            <p class="subtitle">{{ imoveisCount || 0 }} imóveis encontrados</p>
+        </div>
+
+        <div class="header-actions">
+            <button mat-raised-button color="primary" (click)="openFilterDialog()">
+                <mat-icon>filter_list</mat-icon>
+                Filtros
+                @if (hasActiveFilters()) {
+                <span class="filter-badge">●</span>
+                }
+            </button>
+
+            <button mat-stroked-button [matMenuTriggerFor]="sortMenu">
+                <mat-icon>swap_vert</mat-icon>
+                Ordenar
+            </button>
+
+            <button mat-stroked-button (click)="refreshImoveis()">
+                <mat-icon>refresh</mat-icon>
+                Atualizar
+            </button>
+
+            <button mat-raised-button color="accent" routerLink="/imoveis/adicionar-novo">
+                <mat-icon>add</mat-icon>
+                Novo Imóvel
+            </button>
+        </div>
+    </div>
+
+    <!-- Toolbar Section -->
+    <div class="toolbar-section">
+        <mat-button-toggle-group name="viewMode" [(ngModel)]="modoVisualizacao" aria-label="Modo de visualização">
+            <mat-button-toggle value="cards" matTooltip="Visualizar como cards">
+                <mat-icon>view_module</mat-icon>
+            </mat-button-toggle>
+            <mat-button-toggle value="table" matTooltip="Visualizar como tabela">
+                <mat-icon>table_chart</mat-icon>
+            </mat-button-toggle>
+        </mat-button-toggle-group>
+
+        @if (modoVisualizacao === 'table') {
+        <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Buscar imóvel</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Título, cidade ou endereço..." #input>
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        }
+    </div>
+
+    <!-- Loading State -->
+    @if (busyService.loading) {
+    <div class="loading-shade">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p class="loading-text">Carregando imóveis...</p>
+    </div>
+    } @else {
+    <!-- Empty State -->
+    @if (!imoveis || imoveis.length === 0) {
+    <app-empty-state></app-empty-state>
+    } @else {
+    <!-- Cards View -->
+    @if (modoVisualizacao === 'cards') {
+    <div class="cards-grid">
+        @for (imovel of imoveis; track imovel.id) {
+        <mat-card class="property-card" appearance="raised">
+            <!-- Image Gallery Section -->
+            <div class="card-image-container">
+                @if (imovel.fotos && imovel.fotos.length > 0) {
+                <img [src]="(imovel.fotos?.[0]?.url | imageFallback)" [alt]="imovel.titulo" class="property-image">
+                @if (imovel.fotos.length > 1) {
+                <div class="photo-count">
+                    <mat-icon>photo_camera</mat-icon>
+                    <span>{{ imovel.fotos.length }}</span>
+                </div>
+                }
+                } @else {
+                <div class="no-image">
+                    <mat-icon>house</mat-icon>
+                    <span>Sem imagem</span>
+                </div>
+                }
+
+                <!-- Status Badge -->
+                <div class="status-badge" [class.status-destaque]="imovel.destaque">
+                    @if (imovel.destaque) {
+                    <mat-icon>star</mat-icon>
+                    }
+                    {{ imovel.status }}
+                </div>
+
+                <!-- Price Badge -->
+                <div class="price-badge">
+                    {{ formatarPreco(imovel.preco) }}
+                </div>
+            </div>
+
+            <mat-card-header>
+                <mat-card-title>
+                    {{ imovel.titulo }}
+                    @if (imovel.destaque) {
+                    <mat-icon class="destaque-icon" matTooltip="Imóvel em destaque">star</mat-icon>
+                    }
+                </mat-card-title>
+                <mat-card-subtitle>
+                    <div class="location-info">
+                        <mat-icon class="subtitle-icon">location_on</mat-icon>
+                        <span>{{ imovel.endereco }}, {{ imovel.cidade }} - {{ imovel.estado }}</span>
+                    </div>
+                    @if (imovel.cep) {
+                    <div class="cep-info">
+                        <mat-icon class="subtitle-icon">local_post_office</mat-icon>
+                        <span>CEP: {{ imovel.cep }}</span>
+                    </div>
+                    }
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <!-- CORRIGIDO: Tratamento seguro para descricao undefined -->
+                <p class="property-description">
+                    @if (imovel.descricao) {
+                    {{ imovel.descricao.length > 100 ? (imovel.descricao | slice:0:100) + '...' : imovel.descricao }}
+                    } @else {
+                    <span class="text-muted">Sem descrição</span>
+                    }
+                </p>
+
+                <!-- Property Features Grid -->
+                <div class="property-features">
+                    @if (imovel.quartos) {
+                    <div class="feature" matTooltip="Quartos">
+                        <mat-icon>bed</mat-icon>
+                        <span>{{ imovel.quartos }} quarto(s)</span>
+                    </div>
+                    }
+                    @if (imovel.banheiros) {
+                    <div class="feature" matTooltip="Banheiros">
+                        <mat-icon>bathroom</mat-icon>
+                        <span>{{ imovel.banheiros }} banheiro(s)</span>
+                    </div>
+                    }
+                    @if (imovel.area) {
+                    <div class="feature" matTooltip="Área construída">
+                        <mat-icon>straighten</mat-icon>
+                        <span>{{ imovel.area }} m²</span>
+                    </div>
+                    }
+                    <!-- Tipo property -->
+                    @if (imovel.tipo) {
+                    <div class="feature" matTooltip="Tipo do imóvel">
+                        <mat-icon>home</mat-icon>
+                        <span>{{ imovel.tipo }}</span>
+                    </div>
+                    }
+                </div>
+
+                <!-- Characteristics Chips -->
+                @if (imovel.caracteristicas && imovel.caracteristicas.length > 0) {
+                <div class="characteristics">
+                    <mat-icon class="characteristics-icon">checklist</mat-icon>
+                    <div class="chips-container">
+                        @for (caracteristica of imovel.caracteristicas | slice:0:4; track caracteristica.id) {
+                        <span class="characteristic-chip">
+                            {{ caracteristica.nome }}
+                        </span>
+                        }
+                        @if (imovel.caracteristicas.length > 4) {
+                        <span class="more-badge">+{{ imovel.caracteristicas.length - 4 }}</span>
+                        }
+                    </div>
+                </div>
+                }
+
+                <!-- Imobiliária Info -->
+                @if (imovel.imobiliaria) {
+                <div class="imobiliaria-info">
+                    <mat-icon>business</mat-icon>
+                    <span>{{ imovel.imobiliaria.nome }}</span>
+                    @if (imovel.imobiliaria.telefone) {
+                    <span class="separator">•</span>
+                    <mat-icon>phone</mat-icon>
+                    <span>{{ imovel.imobiliaria.telefone | phone }}</span>
+                    }
+                </div>
+                }
+
+                <!-- Data de criação -->
+                <div class="creation-date">
+                    <mat-icon>calendar_today</mat-icon>
+                    <span>Cadastrado em {{ imovel.dataCriacao | date:'dd/MM/yyyy' }}</span>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions align="end">
+                <button mat-button color="primary" (click)="viewImovel(imovel.id)">
+                    <mat-icon>visibility</mat-icon>
+                    Ver detalhes
+                </button>
+                <button mat-stroked-button color="accent" (click)="openEditDialog(imovel.id, imovel.titulo)">
+                    <mat-icon>edit</mat-icon>
+                    Editar
+                </button>
+                <button mat-stroked-button color="warn" (click)="openDeleteDialog(imovel.id, imovel.titulo)">
+                    <mat-icon>delete</mat-icon>
+                    Excluir
+                </button>
+            </mat-card-actions>
+        </mat-card>
+        }
+    </div>
+    }
+
+    <!-- Table View -->
+    @if (modoVisualizacao === 'table') {
+    <div class="table-container">
+        <mat-form-field appearance="outline" class="table-search-field">
+            <mat-label>Filtrar imóveis</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Buscar por título, cidade..." #input>
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <div class="example-container">
+            <div class="example-table-container">
+                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+                    <!-- Checkbox Column -->
+                    <ng-container matColumnDef="select">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <mat-checkbox (change)="$event ? toggleAllRows() : null"
+                                [checked]="selection.hasValue() && isAllSelected()"
+                                [indeterminate]="selection.hasValue() && !isAllSelected()">
+                            </mat-checkbox>
+                        </th>
+                        <td mat-cell *matCellDef="let row">
+                            <mat-checkbox (click)="$event.stopPropagation()"
+                                (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)">
+                            </mat-checkbox>
+                        </td>
+                    </ng-container>
+
+                    <!-- ID Column -->
+                    <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef> ID </th>
+                        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+                    </ng-container>
+
+                    <!-- Título Column -->
+                    <ng-container matColumnDef="titulo">
+                        <th mat-header-cell *matHeaderCellDef> Título </th>
+                        <td mat-cell *matCellDef="let element">
+                            <strong>{{element.titulo}}</strong>
+                            @if (element.destaque) {
+                            <mat-icon class="destaque-icon-small">star</mat-icon>
+                            }
+                        </td>
+                    </ng-container>
+
+                    <!-- Tipo Column -->
+                    <ng-container matColumnDef="tipo">
+                        <th mat-header-cell *matHeaderCellDef> Tipo </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="tipo-badge">{{element.tipo || '-'}}</span>
+                        </td>
+                    </ng-container>
+
+                    <!-- Preço Column -->
+                    <ng-container matColumnDef="preco">
+                        <th mat-header-cell *matHeaderCellDef> Preço </th>
+                        <td mat-cell *matCellDef="let element" class="preco-cell">
+                            {{ formatarPreco(element.preco) }}
+                        </td>
+                    </ng-container>
+
+                    <!-- Cidade/Estado Column -->
+                    <ng-container matColumnDef="localizacao">
+                        <th mat-header-cell *matHeaderCellDef> Localização </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.cidade}} - {{element.estado}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Detalhes Column -->
+                    <ng-container matColumnDef="detalhes">
+                        <th mat-header-cell *matHeaderCellDef> Detalhes </th>
+                        <td mat-cell *matCellDef="let element">
+                            <div class="detalhes-grid">
+                                @if (element.quartos) {
+                                <span class="detalhe-item">
+                                    <mat-icon>bed</mat-icon> {{element.quartos}}
+                                </span>
+                                }
+                                @if (element.banheiros) {
+                                <span class="detalhe-item">
+                                    <mat-icon>bathroom</mat-icon> {{element.banheiros}}
+                                </span>
+                                }
+                                @if (element.area) {
+                                <span class="detalhe-item">
+                                    <mat-icon>straighten</mat-icon> {{element.area}}m²
+                                </span>
+                                }
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef> Status </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="status-cell" [class.status-ativo]="element.status === 'Disponível'"
+                                [class.status-vendido]="element.status === 'Vendido'"
+                                [class.status-alugado]="element.status === 'Alugado'">
+                                {{element.status || '-'}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <!-- Coluna Imagem -->
+                    <ng-container matColumnDef="imagem">
+                        <th mat-header-cell *matHeaderCellDef> Imagem </th>
+                        <td mat-cell *matCellDef="let element">
+                            <div class="table-image-container">
+                                @if (element.fotos && element.fotos.length > 0) {
+                                <img [src]="element.fotos[0].url" class="table-image" [alt]="element.titulo"
+                                    (error)="onImageError($event)">
+                                } @else {
+                                <div class="table-no-image">
+                                    <mat-icon>image_not_supported</mat-icon>
+                                </div>
+                                }
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Ações Column -->
+                    <ng-container matColumnDef="acoes">
+                        <th mat-header-cell *matHeaderCellDef> Ações </th>
+                        <td mat-cell *matCellDef="let element">
+                            <button mat-icon-button matTooltip="Editar" color="primary"
+                                (click)="openEditDialog(element.id, element.titulo)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button matTooltip="Excluir" color="warn"
+                                (click)="openDeleteDialog(element.id, element.titulo)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumnsTableView"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumnsTableView;"
+                        (click)="selection.toggle(row)"></tr>
+                </table>
+            </div>
+            <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="imovelParams.pageSize"
+                [length]="imoveisCount" (page)="onPageChanged($event)">
+            </mat-paginator>
+        </div>
+    </div>
+    }
+    }
+    }
+</div>
+
+<!-- Sort Menu -->
+<mat-menu #sortMenu="matMenu" class="sort-menu">
+    <div class="sort-menu-header">
+        <mat-icon>swap_vert</mat-icon>
+        <span>Ordenar por</span>
+    </div>
+    <mat-selection-list [multiple]="false" (selectionChange)="onSortChange($event)">
+        @for(sort of sortOptions; track $index){
+        <mat-list-option [value]="sort.value" [selected]="imovelParams.sort === sort.value">
+            {{ sort.viewValue }}
+        </mat-list-option>
+        }
+    </mat-selection-list>
+</mat-menu>
