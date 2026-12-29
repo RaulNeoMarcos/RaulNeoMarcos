@@ -1,4 +1,4 @@
-# Raul Neo São Marcos
+[![Raul Neo São Marcos · Arquitetura do Vistoria Events](./architecture.svg)](https://github.com/RaulNeoMarcos/vistoria-events)
 
 **Desenvolvedor Sênior .NET · Arquitetura de Software · Angular e Flutter**
 
@@ -10,18 +10,28 @@ Meu foco é o backend em C#. Trabalho com APIs que atendem várias empresas, int
 
 ## Projetos em destaque
 
+### [Vistoria Events](https://github.com/RaulNeoMarcos/vistoria-events) · Sistemas distribuídos
+
+O que acontece quando um evento chega duas vezes? Neste laboratório em .NET 10, a API publica no RabbitMQ e o consumidor usa uma gravação condicional no Redis para preservar a primeira conclusão. O teste de integração reproduz o envio duplicado com Docker Compose.
+
+[Ver código](https://github.com/RaulNeoMarcos/vistoria-events/blob/main/Program.cs) · [Executar o cenário](https://github.com/RaulNeoMarcos/vistoria-events#teste-de-integração) · [Acompanhar testes](https://github.com/RaulNeoMarcos/vistoria-events/actions)
+
 ### Chave Viva · SaaS para vistorias imobiliárias
 
 Desenvolvi uma plataforma que reúne o aplicativo usado durante a vistoria, o painel de gestão e uma API em .NET 10. O fluxo acompanha as vistorias de entrada e saída, do preenchimento do checklist à geração do laudo em PDF e à assinatura digital.
 
 **Flutter · Angular · ASP.NET Core · PostgreSQL · Docker**  
-Código proprietário.
+[Estudo de arquitetura e decisões técnicas](https://github.com/RaulNeoMarcos/chave-viva-architecture) · Código proprietário.
 
 ### DevNerd Ibovespa · Cotações em tempo real
 
 Neste projeto didático, mostro como enviar atualizações do servidor para uma tela Angular. Um serviço em segundo plano consulta o preço de PETR4 e publica a cotação via SignalR. A tela recebe cada atualização sem precisar consultar a API periodicamente.
 
 [Backend em C#](https://github.com/RaulNeoMarcos/DevNerd.Ibovespa) · [Frontend em Angular](https://github.com/RaulNeoMarcos/devnerd-ibovespa)
+
+### [Simulador B3](https://github.com/RaulNeoMarcos/b3_simulador) · Flutter e Dart
+
+Aplicativo de simulação com dados históricos. O projeto mostra como organizo telas, estado de carregamento e integração com serviços externos no Flutter.
 
 ## Tecnologias que utilizo
 
