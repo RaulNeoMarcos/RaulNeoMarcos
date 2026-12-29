@@ -10,18 +10,18 @@ Meu foco é o backend em C#. Trabalho com APIs que atendem várias empresas, int
 
 ## Projetos em destaque
 
+### Chave Viva · SaaS multitenant com aplicativo offline
+
+Desenvolvi uma plataforma para que diferentes imobiliárias gerenciem suas vistorias. Em campo, o vistoriador pode trabalhar no aplicativo Flutter mesmo sem internet. O painel Angular e o aplicativo compartilham uma API em .NET 10. O fluxo acompanha as vistorias de entrada e saída, do preenchimento do checklist à geração do laudo em PDF e à assinatura digital.
+
+**Flutter · Angular · ASP.NET Core · PostgreSQL · Docker**  
+[Estudo de arquitetura e decisões técnicas](https://github.com/RaulNeoMarcos/chave-viva-architecture) · Código proprietário.
+
 ### [Vistoria Events](https://github.com/RaulNeoMarcos/vistoria-events) · Sistemas distribuídos
 
 O que acontece quando um evento chega duas vezes? Neste laboratório em .NET 10, a API publica no RabbitMQ e o consumidor usa uma gravação condicional no Redis para preservar a primeira conclusão. O teste de integração reproduz o envio duplicado com Docker Compose.
 
 [Ver código](https://github.com/RaulNeoMarcos/vistoria-events/blob/main/Program.cs) · [Executar o cenário](https://github.com/RaulNeoMarcos/vistoria-events#teste-de-integração) · [Acompanhar testes](https://github.com/RaulNeoMarcos/vistoria-events/actions)
-
-### Chave Viva · SaaS para vistorias imobiliárias
-
-Desenvolvi uma plataforma que reúne o aplicativo usado durante a vistoria, o painel de gestão e uma API em .NET 10. O fluxo acompanha as vistorias de entrada e saída, do preenchimento do checklist à geração do laudo em PDF e à assinatura digital.
-
-**Flutter · Angular · ASP.NET Core · PostgreSQL · Docker**  
-[Estudo de arquitetura e decisões técnicas](https://github.com/RaulNeoMarcos/chave-viva-architecture) · Código proprietário.
 
 ### DevNerd Ibovespa · Cotações em tempo real
 
