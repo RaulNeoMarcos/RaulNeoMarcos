@@ -11,7 +11,7 @@
 <text x="38" y="124" font-size="46" font-weight="700" fill="#f4f8ff">Raul Neo São Marcos</text>
 <text x="41" y="172" font-size="21" fill="#c2d6ea">Backend .NET  ·  Arquitetura de software</text>
 <g stroke="#62eacb" fill="none" stroke-width="2.5"><path d="M625 108H740m-9 -6 9 6 -9 6M792 108H905m-9 -6 9 6 -9 6"/></g>
-<g stroke-width="2" fill="#10243c">
+<text x="845" y="97" text-anchor="middle" font-size="15" fill="#c2d6ea">Worker</text><g stroke-width="2" fill="#10243c">
 <rect x="564" y="76" width="64" height="64" rx="14" stroke="#62eacb"/>
 <rect x="730" y="76" width="64" height="64" rx="14" stroke="#ffbf80"/>
 <rect x="896" y="76" width="64" height="64" rx="14" stroke="#afadff"/></g>
